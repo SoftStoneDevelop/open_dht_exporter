@@ -11,5 +11,7 @@ services:
     network_mode: host
     environment:
       ASPNETCORE_URLS: http://127.0.0.1:9105
-      Exporter__TargetUrl: http://127.0.0.1:8000
+      DHTNode__Url: http://127.0.0.1:8000
 ```
+
+See the detailed instructions for deploying the exporter and the OpenDHT node on [Guide](https://blog.vibr.info/en/guides/open_dht/exporter/)
