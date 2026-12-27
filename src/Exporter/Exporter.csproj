@@ -1,0 +1,29 @@
+﻿<Project Sdk="Microsoft.NET.Sdk.Web">
+	<PropertyGroup>
+		<TargetFramework>net11.0</TargetFramework>
+		<Nullable>enable</Nullable>
+		<InvariantGlobalization>true</InvariantGlobalization>
+		<PublishAot>true</PublishAot>
+		<PublishTrimmed>true</PublishTrimmed>
+		<PublishSingleFile>true</PublishSingleFile>
+		<HttpActivityPropagationSupport>false</HttpActivityPropagationSupport>
+		<UseSystemResourceKeys>true</UseSystemResourceKeys>
+		<StaticWebAssetsEnabled>false</StaticWebAssetsEnabled>
+		<EnableConfigurationBindingGenerator>true</EnableConfigurationBindingGenerator>
+		<OptimizationPreference>Size</OptimizationPreference>
+	</PropertyGroup>
+	<PropertyGroup Condition="'$(Configuration)' == 'Release'">
+		<DebugType>none</DebugType>
+		<DebugSymbols>false</DebugSymbols>
+		<StripSymbols>true</StripSymbols>
+		<EventSourceSupport>false</EventSourceSupport>
+		<StackTraceSupport>false</StackTraceSupport>
+	</PropertyGroup>
+	<ItemGroup>
+	  <PackageReference Include="OpenTelemetry.Exporter.Prometheus.AspNetCore" Version="1.22.0-beta.1" />
+	  <PackageReference Include="OpenTelemetry.Extensions.Hosting" Version="1.22.0" />
+	</ItemGroup>
+	<ItemGroup>
+		<Content Update="appsettings.Development.json" CopyToPublishDirectory="Never" />
+	</ItemGroup>
+</Project>
