@@ -5,11 +5,11 @@
 ```yaml
 services:
   exporter:
-    image: exporter:latest
-    container_name: opendht_exporter
+    image: ghcr.io/softstonedevelop/exporter:latest
+    container_name: dhtnode-exporter
     restart: unless-stopped
-    ports:
-      - "5114:8080"
+    network_mode: host
     environment:
-      - DHTNode__Url=http://127.0.0.1:8000
+      ASPNETCORE_URLS: http://127.0.0.1:9105
+      Exporter__TargetUrl: http://127.0.0.1:8000
 ```
