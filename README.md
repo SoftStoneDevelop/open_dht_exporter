@@ -5,7 +5,7 @@
 ```yaml
 services:
   exporter:
-    image: ghcr.io/softstonedevelop/exporter:latest
+    image: ghcr.io/softstonedevelop/open_dht_exporter:latest
     container_name: dhtnode-exporter
     restart: unless-stopped
     network_mode: host
