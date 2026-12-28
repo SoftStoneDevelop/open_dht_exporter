@@ -12,6 +12,22 @@ services:
     environment:
       ASPNETCORE_URLS: http://127.0.0.1:9105
       DHTNode__Url: http://127.0.0.1:8000
+      # Forcefully disable Server GC
+      DOTNET_gcServer: 0
+      # Aggressive memory conservation
+      DOTNET_GCConserveMemory: 9
+      # Hard limit for GC heap: ~35 MB (in hex)
+      DOTNET_GCHeapHardLimit: 0x2300000
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
+    deploy:
+      resources:
+        limits:
+          memory: 50M
+    memswap_limit: 50m
 ```
 
 See the detailed instructions for deploying the exporter and the OpenDHT node on [Guide](https://blog.vibr.info/en/guides/open_dht/exporter/)
