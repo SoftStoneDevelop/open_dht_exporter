@@ -15,3 +15,5 @@ services:
 ```
 
 See the detailed instructions for deploying the exporter and the OpenDHT node on [Guide](https://blog.vibr.info/en/guides/open_dht/exporter/)
+
+![Описание картинки](Dashboard/OpenDHT-v1.png)
